@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : lichii
-version     : "0~git.5929f95"
-release     : 2
+version     : "0~git.8db24473"
+release     : 3
 summary     : Experimental Nintendo Switch and Switch 2 emulator
 description : |
     Lichii is an experimental Nintendo Switch and Switch 2 emulator forked from
@@ -13,7 +13,7 @@ description : |
 license     : GPL-3.0-or-later
 homepage    : https://github.com/zortos293/Lichii
 upstreams   :
-    - git|https://github.com/zortos293/Lichii.git : 5929f95d7d8d5a2d26906d4efb72f96e90c64e5f # nx2, after build-341
+    - git|https://github.com/zortos293/Lichii.git : 8db244737aea970a4086a1678aece504789e05c4 # nx2, after build-341
 # CPM fetches the externals aerynOS does not package (enet, cubeb, quazip, sirit, ...)
 networking  : true
 environment : |
@@ -58,6 +58,8 @@ rundeps     :
     # gamemode_client.h dlopens this at runtime
     - soname(libgamemode.so.0(x86_64))
 setup       : |
+    %patch %(pkgdir)/0001-audio-name-the-host-audio-client-Lichii.patch
+
     %cmake -G Ninja \
         -DBUILD_TESTING=OFF \
         -DENABLE_UPDATE_CHECKER=OFF \
@@ -68,7 +70,7 @@ setup       : |
         -DLICHII_ROOM_STANDALONE=OFF \
         -DLICHII_TESTS=OFF \
         -DLICHII_USE_BUNDLED_QT=OFF \
-        -DUSE_DISCORD_PRESENCE=OFF
+        -DUSE_DISCORD_PRESENCE=ON
 build       : |
     %cmake_build
 install     : |
