@@ -88,6 +88,7 @@
 				"soname(libnssutil3.so(x86_64))",
 				"soname(libpango-1.0.so.0(x86_64))",
 				"soname(libpthread.so.0(x86_64))",
+				"soname(librt.so.1(x86_64))",
 				"soname(libsmime3.so(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
 				"soname(libudev.so.1(x86_64))",
@@ -175,6 +176,11 @@
 				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/@lydell/node-pty-linux-x64/lib/utils.js",
 				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/@lydell/node-pty-linux-x64/package.json",
 				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/@lydell/node-pty-linux-x64/prebuilds/linux-x64/pty.node",
+				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/@yuuang/ffi-rs-linux-x64-gnu/ffi-rs.linux-x64-gnu.node",
+				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/@yuuang/ffi-rs-linux-x64-gnu/package.json",
+				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/ffi-rs/LICENSE",
+				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/ffi-rs/index.js",
+				"/usr/lib/opencode-desktop/resources/app.asar.unpacked/node_modules/ffi-rs/package.json",
 				"/usr/lib/opencode-desktop/resources/opencode-cli",
 				"/usr/lib/opencode-desktop/resources/opencode-cli.version",
 				"/usr/lib/opencode-desktop/snapshot_blob.bin",
@@ -196,6 +202,6 @@
 		}
 	},
 	"source-name": "opencode",
-	"source-release": "11",
-	"source-version": "2.3.2"
+	"source-release": "12",
+	"source-version": "2.4.1"
 }
