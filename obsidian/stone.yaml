@@ -5,7 +5,7 @@
 #
 name        : obsidian
 version     : "1.15.1"
-release     : 6
+release     : 7
 summary     : Note-taking app for local Markdown knowledge bases
 license     : LicenseRef-Obsidian
 homepage    : https://obsidian.md
@@ -29,7 +29,8 @@ install     : |
     %install_dir %(installroot)%(bindir)
     ln -srv %(installroot)$obsidiandir/obsidian %(installroot)%(bindir)/obsidian
 
-    %install_file %(pkgdir)/obsidian.desktop -t %(installroot)/usr/share/applications/
+    %install_dir %(installroot)%(datadir)/applications
+    %install_file %(pkgdir)/md.obsidian.Obsidian.desktop %(installroot)%(datadir)/applications/md.obsidian.Obsidian.desktop
 
     %install_dir %(installroot)/%(datadir)/icons/hicolor/512x512/apps
-    ln -srv %(installroot)$obsidiandir/resources/icon.png %(installroot)/%(datadir)/icons/hicolor/512x512/apps/obsidian.png
+    ln -srv %(installroot)$obsidiandir/resources/icon.png %(installroot)/%(datadir)/icons/hicolor/512x512/apps/md.obsidian.Obsidian.png

@@ -129,8 +129,8 @@
 				"/usr/lib/obsidian/snapshot_blob.bin",
 				"/usr/lib/obsidian/v8_context_snapshot.bin",
 				"/usr/lib/obsidian/vk_swiftshader_icd.json",
-				"/usr/share/applications/obsidian.desktop",
-				"/usr/share/icons/hicolor/512x512/apps/obsidian.png"
+				"/usr/share/applications/md.obsidian.Obsidian.desktop",
+				"/usr/share/icons/hicolor/512x512/apps/md.obsidian.Obsidian.png"
 			],
 			"name": "obsidian",
 			"provides": [
@@ -144,6 +144,6 @@
 		}
 	},
 	"source-name": "obsidian",
-	"source-release": "6",
+	"source-release": "7",
 	"source-version": "1.15.1"
 }

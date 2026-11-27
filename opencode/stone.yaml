@@ -4,11 +4,11 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : opencode
-version     : "2.4.1"
-release     : 12
+version     : "2.4.2"
+release     : 13
 homepage    : https://github.com/anomalyco/opencode
 upstreams   :
-    - git|https://github.com/anomalyco/opencode.git : 6f0514052a3c859894ad01bb14cc14dda1e44b96 # v2.4.1
+    - git|https://github.com/anomalyco/opencode.git : fc31a485317970bcf6be7b431a9830aaef875731 # v2.4.2
 summary     : The open source coding agent
 description : |
     OpenCode is an open source AI coding agent that helps you write and run code with any AI model.

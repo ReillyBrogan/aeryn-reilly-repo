@@ -4,14 +4,14 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : vesktop
-version     : "1.7.0"
-release     : 7
+version     : "1.7.2"
+release     : 8
 summary     : Vesktop
 license     : Distributable
 homepage    : https://vesktop.vencord.dev
 upstreams   :
-    - https://github.com/Vencord/Vesktop/releases/download/v1.7.0/vesktop-1.7.0.tar.gz:
-        hash: 9ad00f48ad344ee1d4f01aa7d4f44afb27836a574d13291f279d866055377705
+    - https://github.com/Vencord/Vesktop/releases/download/v1.7.2/vesktop-1.7.2.tar.gz:
+        hash: 488373d9593602d991226b751c70379672f4411ae0142c7e04bbad3bd9a7d50e
 description : |
     Vesktop
 builddeps   :
@@ -19,8 +19,8 @@ builddeps   :
     - binary(bsdtar-static)
     - binary(ln)
 rundeps     :
-    - binary(xdg-open)
     - binary(python3)
+    - binary(xdg-open)
     - soname(libXss.so.1(x86_64))
     - soname(libatomic.so.1(x86_64))
 # Causes krisp noise suppression not to load
