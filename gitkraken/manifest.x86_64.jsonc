@@ -5,7 +5,8 @@
 		"gitkraken": {
 			"build-depends": [
 				"binary(bsdtar-static)",
-				"binary(ln)"
+				"binary(ln)",
+				"binary(python3)"
 			],
 			"depends": [
 				"binary(python3)",
@@ -552,6 +553,6 @@
 		}
 	},
 	"source-name": "gitkraken",
-	"source-release": "1",
+	"source-release": "2",
 	"source-version": "11.7.0"
 }

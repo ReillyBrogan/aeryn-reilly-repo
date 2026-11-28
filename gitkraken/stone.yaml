@@ -1,11 +1,11 @@
 #
-# SPDX-FileCopyrightText: © 2020-2024 Serpent OS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 #
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : gitkraken
 version     : 11.7.0
-release     : 1
+release     : 2
 summary     : gitkraken
 license     : Distributable
 homepage    : https://www.gitkraken.com
@@ -18,9 +18,10 @@ builddeps   :
     # - binary(ar)
     - binary(bsdtar-static)
     - binary(ln)
-rundeps     :
-    - binary(xdg-open)
     - binary(python3)
+rundeps     :
+    - binary(python3)
+    - binary(xdg-open)
     - soname(libXss.so.1(x86_64))
     - soname(libatomic.so.1(x86_64))
 rundeps-exclude:
@@ -33,5 +34,6 @@ install     : |
 
     # Binary
     %install_dir %(installroot)/usr/lib/gitkraken
+    python3 %(pkgdir)/force-public-repos.py resources/app.asar
     cp -Ra * %(installroot)/usr/lib/gitkraken/
     %install_exe %(pkgdir)/gitkraken.sh %(installroot)/usr/bin/gitkraken
