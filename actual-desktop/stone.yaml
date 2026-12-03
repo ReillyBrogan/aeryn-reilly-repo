@@ -4,14 +4,14 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : actual-desktop
-version     : "26.11.0"
-release     : 5
+version     : "26.12.0"
+release     : 6
 summary     : actual
 license     : Distributable
 homepage    : https://webcatalog.io/en/desktop
 upstreams   :
-    - https://github.com/actualbudget/actual/releases/download/v26.11.0/Actual-linux-x86_64.AppImage:
-        hash: cc4d555a8bde6f74a3dd0eb4c0dda9c13d44d69806874861d595b51e1e4b2080
+    - https://github.com/actualbudget/actual/releases/download/v26.12.0/Actual-linux-x86_64.AppImage:
+        hash: 9bac3da9ab2f921a9255cfab1ac310fb6b30c3a88648f33e5cdd4a29b0788dfd
         unpack: false
         rename: Actual.AppImage
 description : |

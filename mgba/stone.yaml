@@ -5,9 +5,9 @@
 #
 name        : mgba
 version     : 0.11.0
-release     : 4
+release     : 5
 upstreams   :
-    - git|https://github.com/mgba-emu/mgba.git : 431935616c0e216d650b25b2ea0c0acccd359038
+    - git|https://github.com/mgba-emu/mgba.git : 134f58970928c8459f628e931f8ce00e70c4912f
 summary     : mGBA Game Boy Advance Emulator
 description : |
     mGBA Game Boy Advance Emulator

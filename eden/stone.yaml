@@ -5,9 +5,9 @@
 #
 name        : eden
 version     : "0.2.1"
-release     : 4
+release     : 5
 upstreams   :
-    - git|https://git.eden-emu.dev/eden-emu/eden.git : 1cd2ecd562c5679c3220129259b64d3f38b862cf # post-v0.2.1 master
+    - git|https://git.eden-emu.dev/eden-emu/eden.git : 4ddefde5e1735304c7143d27d87f715709b88aa7 # post-v0.2.1 master
     # Upstream's clang PGO profile, regenerated every few months at https://github.com/Eden-CI/PGO
     - https://github.com/Eden-CI/PGO/releases/download/v020525/eden.profdata:
         hash: 777dd9aefb9427ed08a642b02998f32c5ac120e5d32611d8f21cf1f4e68cee57
@@ -66,7 +66,6 @@ setup       : |
     printf 'v%(version)' > GIT-TAG
     printf 'v%(version)' > GIT-RELEASE
 
-    %patch %(pkgdir)/0001-common-add-missing-cstring-include.patch
     # %patch %(pkgdir)/0002-externals-patch-httplib-for-openssl-4.patch
     # %patch %(pkgdir)/0003-common-include-fmt-format.patch
 

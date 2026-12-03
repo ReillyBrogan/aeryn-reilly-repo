@@ -68,6 +68,8 @@
 			"files": [
 				"/usr/bin/start-umbriel",
 				"/usr/bin/umbriel",
+				"/usr/lib/dinit.d/user/umbriel",
+				"/usr/lib/dinit.d/user/umbriel-session",
 				"/usr/lib/systemd/user/umbriel-session.target",
 				"/usr/lib/systemd/user/umbriel-shutdown.target",
 				"/usr/lib/systemd/user/umbriel.service",
@@ -102,6 +104,6 @@
 		}
 	},
 	"source-name": "umbriel",
-	"source-release": "8",
-	"source-version": "0~git.a909081a"
+	"source-release": "9",
+	"source-version": "0~git.14ce40f1"
 }

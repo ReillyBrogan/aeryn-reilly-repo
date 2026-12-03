@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : umbriel
-version     : "0~git.a909081a"
-release     : 8
+version     : "0~git.14ce40f1"
+release     : 9
 upstreams   :
-    - git|https://github.com/noctalia-dev/umbriel.git : a909081a934a80bb7685080884ffaaa30c857e4c
+    - git|https://github.com/noctalia-dev/umbriel.git : 14ce40f139889fad67ff78d53f65600eab39966d
 homepage    : https://noctalia.dev/
 license     : MIT
 summary     : A Wayland compositor designed for daily use

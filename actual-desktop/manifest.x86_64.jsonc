@@ -193,9 +193,9 @@
 				"/usr/lib/actual-desktop/v8_context_snapshot.bin",
 				"/usr/lib/actual-desktop/vk_swiftshader_icd.json",
 				"/usr/share/applications/actual.desktop",
-				"/usr/share/icons/hicolor/1024x1024/apps/actual.png",
 				"/usr/share/icons/hicolor/128x128/apps/actual.png",
 				"/usr/share/icons/hicolor/16x16/apps/actual.png",
+				"/usr/share/icons/hicolor/24x24/apps/actual.png",
 				"/usr/share/icons/hicolor/256x256/apps/actual.png",
 				"/usr/share/icons/hicolor/32x32/apps/actual.png",
 				"/usr/share/icons/hicolor/48x48/apps/actual.png",
@@ -214,6 +214,6 @@
 		}
 	},
 	"source-name": "actual-desktop",
-	"source-release": "5",
-	"source-version": "26.11.0"
+	"source-release": "6",
+	"source-version": "26.12.0"
 }
