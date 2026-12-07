@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 
 name        : xdg-desktop-portal-umbriel
-version     : "0~git.f3803323"
-release     : 6
+version     : "0~git.62bb0456"
+release     : 7
 upstreams   :
-    - git|https://github.com/noctalia-dev/xdg-desktop-portal-umbriel.git : f3803323d16fb61b64784444e7c97047c50cd718
+    - git|https://github.com/noctalia-dev/xdg-desktop-portal-umbriel.git : 62bb04560bd8a073049259c130533ac8d3126607
 homepage    : https://noctalia.dev/
 license     : MIT
 summary     : XDG Desktop Portal for Umbriel

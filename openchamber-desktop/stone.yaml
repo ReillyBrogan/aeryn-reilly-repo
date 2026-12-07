@@ -4,19 +4,20 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : openchamber-desktop
-version     : "2.8.2"
-release     : 14
+version     : "2.9.0"
+release     : 15
 summary     : OpenChamber desktop client
 license     : MIT
 homepage    : https://openchamber.dev
 upstreams   :
-    - https://github.com/openchamber/openchamber/archive/refs/tags/v2.8.2.tar.gz : 18c6bcb4d6fa319827d26e9af387e83de46475563c9e1ba532b64e854b54c230
+    - https://github.com/openchamber/openchamber/archive/refs/tags/v2.9.0.tar.gz : f72f6a13333f2bb8ac00e9be0c6707ece521fa0bbbe224721ed144715b707610
 description : |
     OpenChamber is a workspace for running, supervising and reviewing AI coding
     work, built on the OpenCode coding agent. It runs as a desktop app, in a
     browser, in an editor or on a phone.
 networking  : true
 builddeps   :
+    - binary(cargo)
     - binary(g++)
     - binary(gcc)
     - binary(gzip)
@@ -49,6 +50,10 @@ build       : |
 
     bun run build:web-assets
     bun run prepare:opencode-server
+
+    # Rust daemon that shows notifications while the app is closed
+    bun run build:notifier
+
     bun run bundle:main
     bun run rebuild:native
 

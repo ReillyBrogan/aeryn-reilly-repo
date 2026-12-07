@@ -5,14 +5,14 @@
 #
 name        : eden
 version     : "0.2.1"
-release     : 5
+release     : 6
 upstreams   :
-    - git|https://git.eden-emu.dev/eden-emu/eden.git : 4ddefde5e1735304c7143d27d87f715709b88aa7 # post-v0.2.1 master
+    - git|https://git.eden-emu.dev/eden-emu/eden.git : 34de325f733e0edd07dacbd3feb82328d99573de # post-v0.2.1 master
     # Upstream's clang PGO profile, regenerated every few months at https://github.com/Eden-CI/PGO
-    - https://github.com/Eden-CI/PGO/releases/download/v020525/eden.profdata:
-        hash: 777dd9aefb9427ed08a642b02998f32c5ac120e5d32611d8f21cf1f4e68cee57
+    - https://github.com/Eden-CI/PGO/releases/download/v112126/eden.profdata:
+        hash: 29afea4f193b6cb8a8136849bd8a73a56fb9762461f772b9ee3492886b039ded
         unpack: false
-        rename: eden-v020525.profdata
+        rename: eden-v112126.profdata
 summary     : Eden Nintendo Switch Emulator
 description : |
     A free and open source Switch 1 emulator derived from Yuzu and Sudachi.
@@ -58,7 +58,7 @@ rundeps     :
 environment : |
     # Same PGO flags as upstream's own builds (Eden-CI/Workflow .ci/build/targets.sh); the
     # profile path is versioned so a profile bump also busts any ccache entry
-    pgo_flags="-fprofile-use=%(sourcedir)/eden-v020525.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date"
+    pgo_flags="-fprofile-use=%(sourcedir)/eden-v112126.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date"
     export CFLAGS+=" ${pgo_flags}"
     export CXXFLAGS+=" ${pgo_flags}"
 setup       : |

@@ -8,14 +8,18 @@ from before the rename. Cubeb passed the old name as its client name, and
 SDL 3.x names audio clients from SDL_HINT_APP_NAME, which the input driver
 still set to "Eden". Both backends now report "Lichii", so the mixer shows
 one app identity whichever backend is in use.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-07
 ---
- src/audio_core/sink/cubeb_sink.cpp      | 4 ++--
+ src/audio_core/sink/cubeb_sink.cpp      | 8 ++++----
  src/audio_core/sink/sdl3_sink.cpp       | 3 ++-
  src/input_common/drivers/sdl_driver.cpp | 6 +++---
- 3 files changed, 7 insertions(+), 6 deletions(-)
+ 3 files changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/src/audio_core/sink/cubeb_sink.cpp b/src/audio_core/sink/cubeb_sink.cpp
-index 05d86a5fa7..862cfbf416 100644
+index 05d86a5..6220707 100644
 --- a/src/audio_core/sink/cubeb_sink.cpp
 +++ b/src/audio_core/sink/cubeb_sink.cpp
 @@ -234,7 +234,7 @@ CubebSink::CubebSink(std::string_view target_device_name) {
@@ -36,11 +40,29 @@ index 05d86a5fa7..862cfbf416 100644
          LOG_CRITICAL(Audio_Sink, "cubeb_init failed");
          return {};
      }
+@@ -427,7 +427,7 @@ bool IsCubebSuitable() {
+ #endif
+ 
+     // Init cubeb
+-    if (cubeb_init(&ctx, "Eden Latency Getter", nullptr) != CUBEB_OK) {
++    if (cubeb_init(&ctx, "Lichii Latency Getter", nullptr) != CUBEB_OK) {
+         LOG_ERROR(Audio_Sink, "Cubeb failed to init, it is not suitable.");
+         return false;
+     }
+@@ -461,7 +461,7 @@ bool IsCubebSuitable() {
+     // Test opening a device with standard parameters
+     cubeb_devid output_device{0};
+     cubeb_devid input_device{0};
+-    std::string name{"Eden test"};
++    std::string name{"Lichii test"};
+     cubeb_stream* stream{nullptr};
+ 
+     if (cubeb_stream_init(ctx, &stream, name.c_str(), input_device, nullptr, output_device, &params,
 diff --git a/src/audio_core/sink/sdl3_sink.cpp b/src/audio_core/sink/sdl3_sink.cpp
-index f8784ad82d..05bb8865c6 100644
+index 87cecc7..c07f47a 100644
 --- a/src/audio_core/sink/sdl3_sink.cpp
 +++ b/src/audio_core/sink/sdl3_sink.cpp
-@@ -25,8 +25,9 @@ namespace {
+@@ -42,8 +42,9 @@ namespace {
          // "SDL and cubeb backends previously resulted in different names for the output which
          // caused them be identified as different applications by the OS."
          //
@@ -48,14 +70,14 @@ index f8784ad82d..05bb8865c6 100644
          // Keep in sync with cubeb_sink.cpp name.
 -        SDL_SetHint("SDL_AUDIO_DEVICE_APP_NAME", "Lichii Latency Getter");
 +        SDL_SetHint(SDL_HINT_APP_NAME, "Lichii");
+     }
+     bool acquired = false;
  #ifdef __ANDROID__
-         SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "openslES", SDL_HINT_OVERRIDE);
-         if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) {
 diff --git a/src/input_common/drivers/sdl_driver.cpp b/src/input_common/drivers/sdl_driver.cpp
-index 7ada3bf33a..d5a182db66 100644
+index 03a9868..bbccb34 100644
 --- a/src/input_common/drivers/sdl_driver.cpp
 +++ b/src/input_common/drivers/sdl_driver.cpp
-@@ -1059,9 +1059,9 @@ void SDLDriver::CloseJoysticks() {
+@@ -1105,9 +1105,9 @@ void SDLDriver::CloseJoysticks() {
  }
  
  SDLDriver::SDLDriver(std::string input_engine_) : InputEngine(std::move(input_engine_)) {

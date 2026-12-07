@@ -55,6 +55,7 @@
 				"xdg-desktop-portal-gtk"
 			],
 			"files": [
+				"/usr/bin/umbriel-global-shortcuts-editor",
 				"/usr/lib/systemd/user/xdg-desktop-portal-umbriel.service",
 				"/usr/lib/xdg-desktop-portal-umbriel/umbriel-share-picker",
 				"/usr/lib/xdg-desktop-portal-umbriel/xdg-desktop-portal-umbriel",
@@ -65,10 +66,13 @@
 				"/usr/share/xdg-desktop-portal/portals/umbriel.portal",
 				"/usr/share/xdg-desktop-portal/umbriel-portals.conf"
 			],
-			"name": "xdg-desktop-portal-umbriel"
+			"name": "xdg-desktop-portal-umbriel",
+			"provides": [
+				"binary(umbriel-global-shortcuts-editor)"
+			]
 		}
 	},
 	"source-name": "xdg-desktop-portal-umbriel",
-	"source-release": "6",
-	"source-version": "0~git.f3803323"
+	"source-release": "7",
+	"source-version": "0~git.62bb0456"
 }

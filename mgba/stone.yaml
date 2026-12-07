@@ -4,10 +4,10 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : mgba
-version     : 0.11.0
-release     : 5
+version     : "0.11.0"
+release     : 6
 upstreams   :
-    - git|https://github.com/mgba-emu/mgba.git : 134f58970928c8459f628e931f8ce00e70c4912f
+    - git|https://github.com/mgba-emu/mgba.git : c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0
 summary     : mGBA Game Boy Advance Emulator
 description : |
     mGBA Game Boy Advance Emulator

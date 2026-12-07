@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : lichii
-version     : "0~git.de70d31c"
-release     : 6
+version     : "0~git.53b74c11"
+release     : 7
 summary     : Experimental Nintendo Switch and Switch 2 emulator
 description : |
     Lichii is an experimental Nintendo Switch and Switch 2 emulator forked from
@@ -13,7 +13,7 @@ description : |
 license     : GPL-3.0-or-later
 homepage    : https://github.com/zortos293/Lichii
 upstreams   :
-    - git|https://github.com/zortos293/Lichii.git : de70d31c8a442da764fee678c0035e8ae9777206 # nx2 build-457
+    - git|https://github.com/zortos293/Lichii.git : 53b74c11a0d36fd7c00e516f2cc2b9f4f3be82cd # nx2, after build-457
 # CPM fetches the externals aerynOS does not package (enet, cubeb, quazip, sirit, ...)
 networking  : true
 environment : |
