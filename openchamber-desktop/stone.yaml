@@ -4,13 +4,13 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : openchamber-desktop
-version     : "2.9.0"
-release     : 15
+version     : "2.10.0"
+release     : 16
 summary     : OpenChamber desktop client
 license     : MIT
 homepage    : https://openchamber.dev
 upstreams   :
-    - https://github.com/openchamber/openchamber/archive/refs/tags/v2.9.0.tar.gz : f72f6a13333f2bb8ac00e9be0c6707ece521fa0bbbe224721ed144715b707610
+    - https://github.com/openchamber/openchamber/archive/refs/tags/v2.10.0.tar.gz : 862d165aa81f6499eb11ab2ba5f12e60eb26578420eee2bbb5d775bd3c607c2e
 description : |
     OpenChamber is a workspace for running, supervising and reviewing AI coding
     work, built on the OpenCode coding agent. It runs as a desktop app, in a

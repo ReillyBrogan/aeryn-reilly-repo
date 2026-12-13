@@ -1,0 +1,67 @@
+#
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+#
+name        : hermes-desktop
+version     : "1.0.2"
+release     : 1
+summary     : Native desktop app for the Hermes Agent
+license     : MIT
+homepage    : https://hermesagent.com
+upstreams   :
+    - https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.2.tar.gz: 59492b2b1db24563ed8597791d257ff09f4eb88da4789284d1061c919efed119
+description : |
+    Hermes Desktop is the native desktop app for Hermes Agent, Nous Research's
+    self-improving AI agent. The agent runs as a local `hermes serve` process,
+    or the app talks to a remote gateway or Hermes Cloud instead.
+# This is the source build without the bundled agent payload: the first launch
+# provisions the agent into HERMES_HOME, or connects to an existing gateway.
+networking  : true
+builddeps   :
+    - binary(g++)
+    - binary(gcc)
+    - binary(magick)
+    - binary(make)
+    - binary(node)
+    - binary(npm)
+    - binary(python3)
+rundeps     :
+    # The agent shells out to git for checkouts and diffs
+    - binary(git)
+environment : |
+    # pnpm is not packaged; the checkout pins the version it installs with
+    export PATH="%(workdir)/.tools/node_modules/.bin:${PATH}"
+    # The tarball carries no .git, so stamp the build with the release tag's
+    # commit instead of letting it fall back to the default branch
+    export GITHUB_REF_NAME=v1.0.2
+    export GITHUB_SHA=750c82d8c6ea29fe0d431cd71d4baef86692eb64
+setup       : |
+    pnpm_version=$(node -p "require('./pm/lock.json').packages.pnpm.version")
+    npm install --prefix %(workdir)/.tools "pnpm@${pnpm_version}"
+
+    # Upstream wants Node 26 and enforces it; the packaged Node 24 builds it
+    pnpm install --frozen-lockfile --config.engine-strict=false
+
+    # pnpm skips Electron's postinstall, so fetch the locked runtime explicitly
+    node scripts/build/electron-runtime.mjs --source .
+build       : |
+    pnpm --dir apps/desktop run build
+    pnpm --dir apps/desktop run builder --dir --publish never
+install     : |
+    hermesdir=%(libdir)/%(name)
+    %install_dir %(installroot)$hermesdir
+    cp -a apps/desktop/release/linux-unpacked/. %(installroot)$hermesdir/
+
+    %install_dir %(installroot)%(bindir)
+    ln -srv %(installroot)$hermesdir/Hermes %(installroot)%(bindir)/hermes-desktop
+
+    for size in 16 24 32 48 64 128 256 512; do
+        %install_dir %(installroot)%(datadir)/icons/hicolor/${size}x${size}/apps
+        magick apps/desktop/assets/icon.png -resize ${size}x${size} \
+            %(installroot)%(datadir)/icons/hicolor/${size}x${size}/apps/hermes.png
+    done
+
+    %install_file %(pkgdir)/com.nousresearch.hermes.desktop -t %(installroot)%(datadir)/applications
+
+    find %(installroot) -type d -exec chmod 755 {} +

@@ -5,9 +5,9 @@
 #
 name        : eden
 version     : "0.2.1"
-release     : 6
+release     : 7
 upstreams   :
-    - git|https://git.eden-emu.dev/eden-emu/eden.git : 34de325f733e0edd07dacbd3feb82328d99573de # post-v0.2.1 master
+    - git|https://git.eden-emu.dev/eden-emu/eden.git : e6bedeeef9934bb639294124d77bb8c50a64b37e # post-v0.2.1 master
     # Upstream's clang PGO profile, regenerated every few months at https://github.com/Eden-CI/PGO
     - https://github.com/Eden-CI/PGO/releases/download/v112126/eden.profdata:
         hash: 29afea4f193b6cb8a8136849bd8a73a56fb9762461f772b9ee3492886b039ded

@@ -90,6 +90,7 @@
 				"/usr/share/mgba/nointro.dat",
 				"/usr/share/mgba/scripts/analog-interpolate.lua",
 				"/usr/share/mgba/scripts/demos/SourceSans3-Regular.otf",
+				"/usr/share/mgba/scripts/demos/canvas-panels.lua",
 				"/usr/share/mgba/scripts/demos/color-mask.lua",
 				"/usr/share/mgba/scripts/demos/gamepad-demo.lua",
 				"/usr/share/mgba/scripts/demos/light-oscillate.lua",
@@ -343,6 +344,6 @@
 		}
 	},
 	"source-name": "mgba",
-	"source-release": "6",
+	"source-release": "7",
 	"source-version": "0.11.0"
 }

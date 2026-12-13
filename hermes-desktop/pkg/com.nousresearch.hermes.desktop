@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Hermes
+GenericName=Hermes Desktop
+Comment=Launch Hermes Desktop
+Exec=hermes-desktop %U
+Icon=hermes
+Terminal=false
+Categories=Utility;
+MimeType=x-scheme-handler/hermes;
+StartupNotify=true
+StartupWMClass=com.nousresearch.hermes

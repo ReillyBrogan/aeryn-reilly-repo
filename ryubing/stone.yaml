@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : ryubing
-version     : "1.4.5"
-release     : 4
+version     : "1.4.7"
+release     : 5
 summary     : Ryujinx Nintendo Switch emulator (canary channel)
 description : |
     Ryubing is a fork of the Ryujinx Nintendo Switch emulator, rebuilt from the
@@ -13,7 +13,7 @@ description : |
 license     : MIT
 homepage    : https://ryujinx.app/
 upstreams   :
-    - https://git.ryujinx.app/projects/Ryubing/archive/Canary-1.4.5.tar.gz : 961e3ace639edc811e2dd518290a18c7cfd0d2dc2af677b34601d49ae4d1ce3e
+    - https://git.ryujinx.app/projects/Ryubing/archive/Canary-1.4.7.tar.gz : 695f3149d803a20f081cd6b32c20d19c857aa9a3e7200a8a2d2db47da86ad3c4
     # aerynOS does not package .NET, so the SDK global.json asks for comes in as a source
     - https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-linux-x64.tar.gz:
         hash: c0610757a818fde4b960d27a0ac421f273068a05dc5ec7abafc01dbf84e9cb4d

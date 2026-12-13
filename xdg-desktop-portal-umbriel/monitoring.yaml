@@ -1,9 +1,0 @@
-# SPDX-FileCopyrightText: 2026 aerynOS Developers
-# SPDX-License-Identifier: MPL-2.0
-
-releases:
-  id: ~ # Untagged upstream; the recipe tracks main
-  rss: ~
-security:
-  # No known CPE, last checked 2026-11-20
-  cpe: ~
