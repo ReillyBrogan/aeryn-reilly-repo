@@ -1,0 +1,102 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Wed, 16 Dec 2026 15:30:00 -0600
+Subject: [PATCH] video_core: define VK_KHR_portability_subset locally
+
+Vulkan-Headers 1.4.370 permanently disabled and removed
+VK_KHR_portability_subset, dropping its types and extension name. Keep
+local definitions matching the last published revision.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-16
+---
+ src/video_core/vulkan_common/vulkan_device.cpp |  8 ++++----
+ src/video_core/vulkan_common/vulkan_device.h   | 27 +++++++++++++++++++++++---
+ 2 files changed, 28 insertions(+), 7 deletions(-)
+
+diff --git a/src/video_core/vulkan_common/vulkan_device.cpp b/src/video_core/vulkan_common/vulkan_device.cpp
+index 38cc3f84fc..d95c356fb8 100644
+--- a/src/video_core/vulkan_common/vulkan_device.cpp
++++ b/src/video_core/vulkan_common/vulkan_device.cpp
+@@ -140,7 +140,7 @@ constexpr std::array B10G11R11_UFLOAT_PACK32{
+ 
+ } // namespace Alternatives
+ 
+-// VK_ENABLE_BETA_EXTENSIONS is not defined, so vulkan_core.h leaves this value out.
++// VK_KHR_portability_subset was removed from Vulkan-Headers, so the enum value is local.
+ constexpr auto PORTABILITY_SUBSET_FEATURES_STYPE = static_cast<VkStructureType>(1000163000);
+ 
+ template <typename T>
+@@ -1585,8 +1585,8 @@ bool Device::GetSuitability(bool requires_swapchain) {
+     FOR_EACH_VK_EXTENSION(EXTENSION);
+ 
+     // The spec requires enabling VK_KHR_portability_subset on devices that expose it.
+-    if (supported_extensions.contains(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME)) {
+-        loaded_extensions.insert(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
++    if (supported_extensions.contains(PORTABILITY_SUBSET_EXTENSION_NAME)) {
++        loaded_extensions.insert(PORTABILITY_SUBSET_EXTENSION_NAME);
+     }
+ 
+     extensions.depth_stencil_resolve =
+@@ -1786,7 +1786,7 @@ bool Device::GetSuitability(bool requires_swapchain) {
+     }
+ 
+     // The features the driver reports are enabled through the same chain at device creation.
+-    if (loaded_extensions.contains(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME)) {
++    if (loaded_extensions.contains(PORTABILITY_SUBSET_EXTENSION_NAME)) {
+         portability_subset_features.sType = PORTABILITY_SUBSET_FEATURES_STYPE;
+         SetNext(next, portability_subset_features);
+     }
+diff --git a/src/video_core/vulkan_common/vulkan_device.h b/src/video_core/vulkan_common/vulkan_device.h
+index c6acd53659..c4dba0451b 100644
+--- a/src/video_core/vulkan_common/vulkan_device.h
++++ b/src/video_core/vulkan_common/vulkan_device.h
+@@ -25,7 +25,28 @@
+ #include "video_core/vulkan_common/device_buffer_pool.h"
+ #include "video_core/vulkan_common/vulkan_wrapper.h"
+ 
+-#include <vulkan/vulkan_beta.h>
++// VK_KHR_portability_subset was permanently disabled and removed from Vulkan-Headers 1.4.370.
++constexpr const char* PORTABILITY_SUBSET_EXTENSION_NAME = "VK_KHR_portability_subset";
++
++struct PortabilitySubsetFeatures {
++    VkStructureType sType;
++    void* pNext;
++    VkBool32 constantAlphaColorBlendFactors;
++    VkBool32 events;
++    VkBool32 imageViewFormatReinterpretation;
++    VkBool32 imageViewFormatSwizzle;
++    VkBool32 imageView2DOn3DImage;
++    VkBool32 multisampleArrayImage;
++    VkBool32 mutableComparisonSamplers;
++    VkBool32 pointPolygons;
++    VkBool32 samplerMipLodBias;
++    VkBool32 separateStencilMaskRef;
++    VkBool32 shaderSampleRateInterpolationFunctions;
++    VkBool32 tessellationIsolines;
++    VkBool32 tessellationPointMode;
++    VkBool32 triangleFans;
++    VkBool32 vertexAttributeAccessBeyondStride;
++};
+ 
+ VK_DEFINE_HANDLE(VmaAllocator)
+ VK_DEFINE_HANDLE(VmaPool)
+@@ -1394,7 +1415,7 @@ FN_MAX_LIMIT_LIST
+ 
+     /// Samplers may use a nonzero mipLodBias (false on portability subset devices without it).
+     bool SupportsSamplerMipLodBias() const {
+-        return !loaded_extensions.contains(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME) ||
++        return !loaded_extensions.contains(PORTABILITY_SUBSET_EXTENSION_NAME) ||
+                portability_subset_features.samplerMipLodBias == VK_TRUE;
+     }
+ 
+@@ -1536,7 +1557,7 @@ private:
+     VkPhysicalDevicePresentId2FeaturesKHR present_id2_features{};
+     VkPhysicalDevicePresentWait2FeaturesKHR present_wait2_features{};
+     /// Enabled as the driver reports them (VK_KHR_portability_subset devices only).
+-    VkPhysicalDevicePortabilitySubsetFeaturesKHR portability_subset_features{};
++    PortabilitySubsetFeatures portability_subset_features{};
+     VkPhysicalDeviceProperties2 properties2{};
+ 
+     // Misc features

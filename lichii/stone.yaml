@@ -5,7 +5,7 @@
 #
 name        : lichii
 version     : "0~git.4c0e80cc"
-release     : 8
+release     : 9
 summary     : Experimental Nintendo Switch and Switch 2 emulator
 description : |
     Lichii is an experimental Nintendo Switch and Switch 2 emulator forked from
@@ -58,6 +58,8 @@ rundeps     :
     # gamemode_client.h dlopens this at runtime
     - soname(libgamemode.so.0(x86_64))
 setup       : |
+    %patch %(pkgdir)/ftbfs-vulkan-1.4.370.patch
+
     %cmake -G Ninja \
         -DBUILD_TESTING=OFF \
         -DENABLE_UPDATE_CHECKER=OFF \

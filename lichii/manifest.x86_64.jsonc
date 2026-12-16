@@ -48,7 +48,7 @@
 				"soname(libSDL3.so.0(x86_64))",
 				"soname(libavcodec.so.63(x86_64))",
 				"soname(libavutil.so.61(x86_64))",
-				"soname(libboost_context.so.1.92.0(x86_64))",
+				"soname(libboost_context.so.1.93.0(x86_64))",
 				"soname(libc.so.6(x86_64))",
 				"soname(libcrypto.so.4(x86_64))",
 				"soname(libfmt.so.12(x86_64))",
@@ -77,6 +77,6 @@
 		}
 	},
 	"source-name": "lichii",
-	"source-release": "8",
+	"source-release": "9",
 	"source-version": "0~git.4c0e80cc"
 }
