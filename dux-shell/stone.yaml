@@ -3,11 +3,11 @@
 
 name        : dux-shell
 version     : "2.1.2"
-release     : 4
+release     : 5
 homepage    : https://duxlabs.dev/
 upstreams   :
-    # - https://github.com/duxlabs-dev/dux-shell/releases/download/v2.0.0/dms-source.tar.gz : 5e498216d3ad0b0d487848957ca6aec53862d1ba21582dbd4ef15483c88fd041
-    - git|https://github.com/ReillyBrogan/dux-shell.git : fad91caee10459e196e1883c5e196aecad9ef1be
+    # - https://github.com/ReillyBrogan/dux-shell/archive/f1f18ad7f17f64ca74585eae617c426ab24b186b.tar.gz : d46501f5c474dfc70174a1becbfe8621ae54534ee32cdd9a14a2c57750707626
+    - git|https://github.com/ReillyBrogan/dux-shell.git : ff032cb561e33a5f4fec37d013ea660d029d95d7
 summary     : Desktop shell for wayland compositor
 description : |
     Dux Shell (dms) is a Wayland desktop shell built with Quickshell and Go. It serves a purpose similar to GNOME Shell or KDE Plasma, providing a unified interface for launching applications, managing windows, managing hardware interfaces, notifications, and much more.
@@ -15,10 +15,15 @@ license     : MIT
 builddeps   :
     - binary(tar)
 rundeps     :
-    - binary(quickshell)
+    - dux-qt-runtime
     - accountsservice # User integration
     - ca-certificates
     - dux-gop # Process information widgets
+    # Formerly provided by quickshell
+    # Required for integrations
+    - polkit # Need the server
+    - power-profiles-daemon
+    - upower
 networking  : true
 setup       : |
     cd core

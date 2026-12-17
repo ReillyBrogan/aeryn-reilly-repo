@@ -6,5 +6,7 @@ releases:
   id: 391778
   rss: ~
 security:
-  # No known CPE, last checked 2026-10-20
-  cpe: ~
+  # Last checked 2026-12-17
+  cpe:
+  - vendor: anoma
+    product: opencode

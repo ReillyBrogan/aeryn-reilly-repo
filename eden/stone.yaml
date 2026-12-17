@@ -5,10 +5,9 @@
 #
 name        : eden
 version     : "0.2.1"
-release     : 8
+release     : 9
 upstreams   :
-    # pinned before the C++20 Named Modules ports; clang 23.1.8 ICEs loading multiple modules
-    - git|https://git.eden-emu.dev/eden-emu/eden.git : 68fa356a36f2687b16ad183153e718d292e5849e # post-v0.2.1 master
+    - git|https://git.eden-emu.dev/eden-emu/eden.git : 8aeb5cdd3d727b3040d5da1f230b005f35a3c577 # post-v0.2.1 master
     # Upstream's clang PGO profile, regenerated every few months at https://github.com/Eden-CI/PGO
     - https://github.com/Eden-CI/PGO/releases/download/v112126/eden.profdata:
         hash: 29afea4f193b6cb8a8136849bd8a73a56fb9762461f772b9ee3492886b039ded
@@ -66,6 +65,8 @@ setup       : |
     # boulder's shallow clone cannot git describe, so pin the build version
     printf 'v%(version)' > GIT-TAG
     printf 'v%(version)' > GIT-RELEASE
+
+    %patch %(pkgdir)/0001-qt_common-link-network.patch
 
     # %patch %(pkgdir)/0002-externals-patch-httplib-for-openssl-4.patch
     # %patch %(pkgdir)/0003-common-include-fmt-format.patch

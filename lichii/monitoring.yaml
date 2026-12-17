@@ -6,5 +6,5 @@ releases:
   id: ~
   rss: https://github.com/zortos293/Lichii/releases.atom
 security:
-  # No CPE found, last checked 2026-11-18
+  # No CPE found, last checked 2026-12-17
   cpe: ~

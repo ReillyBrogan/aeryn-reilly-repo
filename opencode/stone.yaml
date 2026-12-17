@@ -4,28 +4,43 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : opencode
-version     : "2.5.1"
-release     : 16
+version     : "2.6.1"
+release     : 17
 homepage    : https://github.com/anomalyco/opencode
 upstreams   :
-    - git|https://github.com/anomalyco/opencode.git : d98c6c183c72d0f9aa66108721b2a27c04936df2 # v2.5.1
+    - git|https://github.com/anomalyco/opencode.git : a16cfc2336b4e7a1f9ce2f0f9b218eb35c22a222 # v2.6.1
 summary     : The open source coding agent
 description : |
     OpenCode is an open source AI coding agent that helps you write and run code with any AI model.
 license     : MIT
 networking  : true
 builddeps   :
+    - binary(cargo)
+    - binary(curl)
+    - binary(clang)
+    - binary(cmake)
     - binary(g++)
     - binary(gcc)
     - binary(git)
     - binary(gzip)
     - binary(jq)
     - binary(make)
+    - binary(nasm)
     - binary(nm)
     - binary(node)
     - binary(npm)
     - binary(python3)
     - binary(tar)
+    - pkgconfig(dbus-1)
+    - pkgconfig(fontconfig)
+    - pkgconfig(libudev)
+    - pkgconfig(openssl)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wayland-protocols)
+    - pkgconfig(x11)
+    - pkgconfig(xcb)
+    - pkgconfig(xkbcommon)
+    - pkgconfig(xkbcommon-x11)
 rundeps     :
     - binary(curl)
     - binary(rg)
@@ -33,27 +48,27 @@ rundeps     :
 environment : |
     # Bun is not packaged, so install it at build time with npm via npx
     BUN_VERSION=$(jq -r '.packageManager | ltrimstr("bun@")' %(workdir)/package.json)
+    # Native desktop build identity and channel
+    export OPENCODE_RUNE_VERSION="%(version)"
+    export OPENCODE_RUNE_BUILD_CHANNEL=stable
+    # Stable-feed sidecar engine hashes pinned at build time (opencode.ai/update)
+    export OPENCODE_BROWSER_ENGINE_TRUST="sha256:1fb2948b42e87299cf4a19317ff17200f55651231063fc4c80de11dc739c0da3"
+    export OPENCODE_BROWSER_CEF_TRUST="sha256:ee19d19d4f5c6d23def5fd7f10172f4717e8cbbd84196ebdc5eaba1ddf1af5b1"
+    export OPENCODE_OFFICE_ENGINE_TRUST="sha256:cefb50080afab2d62bfbafd9b4719285810bb89554e8882760ef1359b2d04617"
 setup       : |
     npx --yes bun@${BUN_VERSION} install --frozen-lockfile --ignore-scripts
 build       : |
-    # CLI
+    # CLI: build only the glibc x86_64 baseline, headless (no wasm32 web UI bundle)
     cd packages/cli
-    # Build only the glibc x86_64 baseline CLI; --skip-install skips the
-    # all-platform native pty/opentui install, whose aarch64 musl prebuilts
-    # would be fetched for targets we do not build
     OPENCODE_TARGET=linux-x64-baseline OPENCODE_VERSION=%(version) npx --yes bun@${BUN_VERSION} run ./script/build.ts \
-        --skip-install
+        --skip-install \
+        --skip-web-ui
 
-    # Desktop app. Production channel requires the CLI distribution we just built,
-    # and target linux-x64 selects the baseline CLI and glibc x86_64 node-pty
-    cd ../desktop
-    export OPENCODE_CHANNEL=prod
-    export OPENCODE_TARGET=linux-x64
-    npx --yes bun@${BUN_VERSION} run build
-    npx --yes bun@${BUN_VERSION} x electron-builder --config electron-builder.config.ts --dir --publish never
+    # Native desktop client (Rust on Rune)
+    cd %(workdir)/packages/desktop
+    apps/desktop/scripts/set-crate-version.sh "$PWD" "%(version)"
+    cargo build --locked --profile release-thin -p opencode-desktop
 install     : |
-    opencodedir=%(libdir)/%(name)-desktop
-
     # CLI
     %install_exe packages/cli/dist/cli-linux-x64-baseline/bin/opencode -t %(installroot)%(bindir)
 
@@ -65,34 +80,23 @@ install     : |
     %install_file completions/_opencode -t %(installroot)%(zshcompletionsdir)
     %install_file completions/opencode.fish -t %(installroot)%(fishcompletionsdir)
 
-    # Desktop app (unpacked electron-builder output)
+    # Native desktop application
+    opencodedir=%(libdir)/%(name)-desktop
     %install_dir %(installroot)$opencodedir
-    cp -a packages/desktop/dist/linux-unpacked/. %(installroot)$opencodedir/
-
-    # The built in updater cannot work from a packaged install
-    rm -f %(installroot)$opencodedir/resources/app-update.yml
-
-    # Use the packaged CLI instead of the bundled copy
-    rm -f %(installroot)$opencodedir/resources/opencode-cli
-    ln -sf /usr/bin/%(name) %(installroot)$opencodedir/resources/opencode-cli
+    %install_exe packages/desktop/target/release-thin/opencode-desktop -t %(installroot)$opencodedir
 
     %install_dir %(installroot)%(bindir)
-    ln -srv %(installroot)$opencodedir/ai.opencode %(installroot)%(bindir)/%(name)-desktop
-
-    # AppStream metainfo, desktop entry and icons. electron-builder only emits
-    # these for its deb/AppImage targets, not for the unpacked --dir output.
-    %install_dir %(installroot)%(datadir)/metainfo
-    %install_file packages/desktop/resources/ai.opencode.desktop.metainfo.xml %(installroot)%(datadir)/metainfo/ai.opencode.desktop.metainfo.xml
+    ln -srv %(installroot)$opencodedir/opencode-desktop %(installroot)%(bindir)/%(name)-desktop
 
     %install_dir %(installroot)%(datadir)/applications
     %install_file %(pkgdir)/opencode-desktop.desktop %(installroot)%(datadir)/applications/ai.opencode.desktop.desktop
 
-    %install_dir %(installroot)%(datadir)/icons/hicolor/32x32/apps
-    %install_file packages/desktop/icons/prod/32x32.png %(installroot)%(datadir)/icons/hicolor/32x32/apps/ai.opencode.desktop.png
-    %install_dir %(installroot)%(datadir)/icons/hicolor/64x64/apps
-    %install_file packages/desktop/icons/prod/64x64.png %(installroot)%(datadir)/icons/hicolor/64x64/apps/ai.opencode.desktop.png
-    %install_dir %(installroot)%(datadir)/icons/hicolor/128x128/apps
-    %install_file packages/desktop/icons/prod/128x128.png %(installroot)%(datadir)/icons/hicolor/128x128/apps/ai.opencode.desktop.png
+    for size in 16 22 24 32 48 64 128 256; do
+        %install_dir %(installroot)%(datadir)/icons/hicolor/${size}x${size}/apps
+        %install_file packages/desktop/apps/desktop/assets/icon-prod/linux/${size}.png %(installroot)%(datadir)/icons/hicolor/${size}x${size}/apps/ai.opencode.desktop.png
+    done
+    %install_dir %(installroot)%(datadir)/icons/hicolor/512x512/apps
+    %install_file packages/desktop/apps/desktop/assets/icon-prod/art-512.png %(installroot)%(datadir)/icons/hicolor/512x512/apps/ai.opencode.desktop.png
 
     %install_file LICENSE -t %(installroot)%(datadir)/licenses/%(name)
 
@@ -111,4 +115,3 @@ packages    :
             - /usr/lib/opencode-desktop/
             - /usr/share/applications/ai.opencode.desktop.desktop
             - /usr/share/icons/hicolor/*/apps/ai.opencode.desktop.png
-            - /usr/share/metainfo/ai.opencode.desktop.metainfo.xml

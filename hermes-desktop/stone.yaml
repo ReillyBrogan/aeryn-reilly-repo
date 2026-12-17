@@ -4,13 +4,13 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : hermes-desktop
-version     : "1.0.5"
-release     : 2
+version     : "1.0.6"
+release     : 3
 summary     : Native desktop app for the Hermes Agent
 license     : MIT
 homepage    : https://hermesagent.com
 upstreams   :
-    - https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.5.tar.gz: 78d0b3ecbf9544f6f485beb9208b51224d8f3a97680c87d8245e4cc5baed1c96
+    - https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.6.tar.gz: 08781fbf67c5447fed30ac255b0cf86f811380107c3990daf738b95010335bbb
 description : |
     Hermes Desktop is the native desktop app for Hermes Agent, Nous Research's
     self-improving AI agent. The agent runs as a local `hermes serve` process,
@@ -34,8 +34,8 @@ environment : |
     export PATH="%(workdir)/.tools/node_modules/.bin:${PATH}"
     # The tarball carries no .git, so stamp the build with the release tag's
     # commit instead of letting it fall back to the default branch
-    export GITHUB_REF_NAME=v1.0.5
-    export GITHUB_SHA=e84079c39520fd83a678a41cbeaab2c01dc4c114
+    export GITHUB_REF_NAME=v1.0.6
+    export GITHUB_SHA=bfc3c81caa2837c53baa6930c3c9a458b1c0acc0
 setup       : |
     pnpm_version=$(node -p "require('./pm/lock.json').packages.pnpm.version")
     npm install --prefix %(workdir)/.tools "pnpm@${pnpm_version}"
