@@ -1,17 +1,17 @@
 #
-# SPDX-FileCopyrightText: © 2020-2026 Serpent OS Developers
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
 #
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : slack-desktop
-version     : "4.52.182"
-release     : 8
+version     : "4.53.304"
+release     : 9
 summary     : Slack
 license     : custom
 homepage    : https://slack.com
 upstreams   :
-    - https://downloads.slack-edge.com/desktop-releases/linux/x64/4.52.182/slack-desktop-4.52.182-amd64.deb:
-        hash: 568f9e76a143a5ead69645192e38131897f85af7645d7d81897f36fdaac8f700
+    - https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.304/slack-desktop-4.53.304-amd64.deb:
+        hash: 5a454a99a48f062bc54926a1e0316b5984846db43a0bb3c418d4427c5bf6d309
         unpack: false
         rename: slack-desktop.deb
 description : |
