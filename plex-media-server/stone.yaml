@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : plex-media-server
+version     : "1.43.6.11212-fa660d0cd"
+release     : 1
+homepage    : https://www.plex.tv/
+upstreams   :
+    - https://downloads.plex.tv/plex-media-server-new/1.43.6.11212-fa660d0cd/debian/plexmediaserver_1.43.6.11212-fa660d0cd_amd64.deb:
+        hash: bffcc665d3f9d341ab7b46110f26670c56d1bcdf28036a70d1e84c331fe1db65
+        unpack: false
+        rename: plexmediaserver.deb
+summary     : The back-end media server component of Plex
+description : |
+    Plex Media Server organizes all of your personal media so you can easily access and enjoy it from Plex clients.
+license     : Distributable
+builddeps   :
+    - binary(bsdtar-static)
+rundeps-exclude:
+    # Python extension modules reference the bundled libraries by SONAME; the
+    # private libraries are loaded from /usr/lib/plexmediaserver/lib at runtime
+    - '^soname\(libc\.so\(x86_64\)\)$'
+    - '^soname\(libcrypto\.so\.3\(x86_64\)\)$'
+    - '^soname\(libgcompat\.so\.0\(x86_64\)\)$'
+    - '^soname\(libicudataplex\.so\.69\(x86_64\)\)$'
+    - '^soname\(libicui18nplex\.so\.69\(x86_64\)\)$'
+    - '^soname\(libicuioplex\.so\.69\(x86_64\)\)$'
+    - '^soname\(libicuucplex\.so\.69\(x86_64\)\)$'
+    - '^soname\(libpython27\.so\(x86_64\)\)$'
+    - '^soname\(libsqlite3\.so\(x86_64\)\)$'
+    - '^soname\(libssl\.so\.3\(x86_64\)\)$'
+debug       : false
+strip       : false
+install     : |
+    %install_dir %(installroot)
+    bsdtar-static -O -xf %(sourcedir)/plexmediaserver.deb data.tar.xz | bsdtar-static -C "%(installroot)" -xJf -
+
+    # Keep the license notice and drop Debian packaging documentation
+    %install_dir %(installroot)%(datadir)/licenses/%(name)
+    mv %(installroot)%(datadir)/doc/plexmediaserver/copyright %(installroot)%(datadir)/licenses/%(name)/
+    rm -rf %(installroot)%(datadir)/doc
+
+    # Use a desktop file that works with xdg-open and install the icon in hicolor
+    %install_dir %(installroot)%(datadir)/icons/hicolor/512x512/apps
+    mv %(installroot)%(datadir)/pixmaps/plexmediaserver.png %(installroot)%(datadir)/icons/hicolor/512x512/apps/
+    rmdir %(installroot)%(datadir)/pixmaps
+    sed -i 's|^Exec=.*|Exec=xdg-open http://localhost:32400/web|' %(installroot)%(datadir)/applications/plexmediaserver.desktop
+
+    %install_file %(pkgdir)/plexmediaserver.service -t %(installroot)%(libdir)/systemd/system/
+
+    %sysusers "g plex - -"
+    %sysusers 'u plex - "Plex Media Server" /var/lib/plexmediaserver /sbin/nologin'
+    %sysusers "m plex render"
+    %sysusers "m plex video"
+
+    %tmpfiles "d /var/lib/plexmediaserver 0750 plex plex -"
+packages    :
+    # Keep the bundled unversioned libraries in the main package
+    - "plex-media-server":
+        paths:
+            - /usr/lib/plexmediaserver

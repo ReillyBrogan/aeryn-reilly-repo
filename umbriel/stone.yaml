@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : umbriel
+version     : "1.1.0"
+release     : 6
+homepage    : https://github.com/noctalia-dev/umbriel
+upstreams   :
+    # - https://github.com/noctalia-dev/umbriel/archive/refs/tags/v1.1.0.tar.gz : b1032404060f4c0d5e783ac0bf3acde70e0f49a2f67c85c3b998cdbad230d13c
+    - git|https://github.com/ReillyBrogan/umbriel.git : ad3a45a47f52b022391a1a40f58e68e32a8e08a3
+summary     : A Wayland compositor built on wlroots
+description : |
+    A Wayland compositor built on wlroots, with scrolling, dwindle, master, and stacking layouts, per-output workspaces, window rules, blur, shadows, and fluid animations.
+license     : MIT
+builddeps   :
+    - binary(wayland-scanner)
+    - pkgconfig(cairo)
+    - pkgconfig(egl)
+    - pkgconfig(gbm)
+    - pkgconfig(glesv2)
+    - pkgconfig(jemalloc)
+    - pkgconfig(lcms2)
+    - pkgconfig(libdisplay-info)
+    - pkgconfig(libdrm)
+    - pkgconfig(libeis-1.0)
+    - pkgconfig(libinput)
+    - pkgconfig(libsystemd)
+    - pkgconfig(libudev)
+    - pkgconfig(nlohmann_json)
+    - pkgconfig(pangocairo)
+    - pkgconfig(pixman-1)
+    - pkgconfig(tomlplusplus)
+    - pkgconfig(wayland-client)
+    - pkgconfig(wayland-protocols)
+    - pkgconfig(wayland-server)
+    - pkgconfig(wlroots-0.20)
+    - pkgconfig(xcb)
+    - pkgconfig(xcb-ewmh)
+    - pkgconfig(xcb-icccm)
+    - pkgconfig(xcb-randr)
+    - pkgconfig(xcb-shape)
+    - pkgconfig(xkbcommon)
+rundeps     :
+    - xdg-desktop-portal-umbriel
+setup       : |
+    %csspgo_setup
+
+    %meson \
+        -Dinit=systemd
+build       : |
+    %meson_build
+install     : |
+    %meson_install

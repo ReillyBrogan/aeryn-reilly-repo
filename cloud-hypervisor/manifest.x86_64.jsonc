@@ -1,0 +1,28 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"cloud-hypervisor": {
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/ch-remote",
+				"/usr/bin/cloud-hypervisor",
+				"/usr/share/licenses/cloud-hypervisor/Apache-2.0.txt",
+				"/usr/share/licenses/cloud-hypervisor/BSD-3-Clause.txt"
+			],
+			"name": "cloud-hypervisor",
+			"provides": [
+				"binary(ch-remote)",
+				"binary(cloud-hypervisor)"
+			]
+		}
+	},
+	"source-name": "cloud-hypervisor",
+	"source-release": "1",
+	"source-version": "55.0"
+}

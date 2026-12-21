@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : vaultwarden
+version     : "1.37.5"
+release     : 1
+homepage    : https://github.com/dani-garcia/vaultwarden
+upstreams   :
+    - https://github.com/dani-garcia/vaultwarden/archive/refs/tags/1.37.5.tar.gz : 6be37dcc95b91a058ecbe614f1a7acff68ca8d23dc2c016cec18517c7173e4cc
+    - https://github.com/dani-garcia/bw_web_builds/releases/download/v2026.10.1/bw_web_v2026.10.1.tar.gz:
+        hash: 354de9056c871e48db84975985e7d57c111ac6537bd4e4720488019e8638060f
+        unpack: false
+        rename: bw_web.tar.gz
+summary     : Unofficial Bitwarden compatible password manager
+description : |
+    Vaultwarden is an alternative server implementation of the Bitwarden Client API, written in Rust and compatible with official Bitwarden clients.
+license     : AGPL-3.0-only AND GPL-3.0-only
+networking  : true
+builddeps   :
+    - pkgconfig(openssl)
+    - pkgconfig(sqlite3)
+environment : |
+    export VW_VERSION=%(version)
+setup       : |
+    %cargo_fetch
+build       : |
+    %cargo_build --features sqlite_system
+install     : |
+    %cargo_install vaultwarden
+
+    %install_file LICENSE.txt -t %(installroot)%(datadir)/licenses/%(name)/
+
+    %install_dir %(installroot)%(datadir)/%(name)/web-vault
+    bsdtar-static -xf %(sourcedir)/bw_web.tar.gz --strip-components=1 -C %(installroot)%(datadir)/%(name)/web-vault
+
+    sed \
+        -e 's|^# DATA_FOLDER=data$|DATA_FOLDER=/var/lib/vaultwarden|' \
+        -e 's|^# WEB_VAULT_FOLDER=web-vault/$|WEB_VAULT_FOLDER=/usr/share/vaultwarden/web-vault|' \
+        .env.template > vaultwarden.conf
+    %install_file vaultwarden.conf %(installroot)%(datadir)/defaults/vaultwarden/vaultwarden.conf
+
+    %install_file %(pkgdir)/vaultwarden.service -t %(installroot)%(libdir)/systemd/system/
+
+    %sysusers "g vaultwarden - -"
+    %sysusers 'u vaultwarden - "Vaultwarden server" /var/lib/vaultwarden /sbin/nologin'
+
+    %tmpfiles "d /var/lib/vaultwarden 0750 vaultwarden vaultwarden -"
+    %tmpfiles "d /etc/vaultwarden 0750 root vaultwarden -"
+    %tmpfiles "C /etc/vaultwarden/vaultwarden.conf 0640 root vaultwarden - /usr/share/defaults/vaultwarden/vaultwarden.conf"

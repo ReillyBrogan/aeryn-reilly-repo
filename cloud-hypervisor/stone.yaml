@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : cloud-hypervisor
+version     : "55.0"
+release     : 1
+homepage    : https://www.cloudhypervisor.org
+upstreams   :
+    - https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v55.0/cloud-hypervisor-v55.0.tar.xz : 20cdf2d0cc5ff73d35ee978dab352563ccac78f83d14c686e204c07497771208
+summary     : Virtual Machine Monitor for modern cloud workloads
+description : |
+    Cloud Hypervisor is an open source Virtual Machine Monitor (VMM) that runs on top of KVM and the Microsoft Hypervisor (MSHV), focusing on running modern cloud workloads with minimal emulation and a small attack surface.
+license     : Apache-2.0 AND BSD-3-Clause
+build       : |
+    %cargo_build --package cloud-hypervisor
+install     : |
+    %cargo_install cloud-hypervisor ch-remote
+
+    %install_file LICENSES/Apache-2.0.txt -t %(installroot)%(datadir)/licenses/%(name)/
+    %install_file LICENSES/BSD-3-Clause.txt -t %(installroot)%(datadir)/licenses/%(name)/

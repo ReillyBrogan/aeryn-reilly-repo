@@ -7,7 +7,7 @@ name        : eden
 version     : "0.2.1"
 release     : 9
 upstreams   :
-    - git|https://git.eden-emu.dev/eden-emu/eden.git : 8aeb5cdd3d727b3040d5da1f230b005f35a3c577 # post-v0.2.1 master
+    - git|https://git.eden-emu.dev/ReillyBrogan/eden.git : 2eea74a5f60aa83644642133506967b1234865e3 # post-v0.2.1 master
     # Upstream's clang PGO profile, regenerated every few months at https://github.com/Eden-CI/PGO
     - https://github.com/Eden-CI/PGO/releases/download/v112126/eden.profdata:
         hash: 29afea4f193b6cb8a8136849bd8a73a56fb9762461f772b9ee3492886b039ded
@@ -66,10 +66,7 @@ setup       : |
     printf 'v%(version)' > GIT-TAG
     printf 'v%(version)' > GIT-RELEASE
 
-    %patch %(pkgdir)/0001-qt_common-link-network.patch
-
-    # %patch %(pkgdir)/0002-externals-patch-httplib-for-openssl-4.patch
-    # %patch %(pkgdir)/0003-common-include-fmt-format.patch
+    # %patch %(pkgdir)/0001-qt_common-link-network.patch
 
     %cmake \
         -DDYNARMIC_USE_LLVM=ON \

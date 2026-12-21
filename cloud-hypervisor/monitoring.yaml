@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 241501
+  rss: https://github.com/cloud-hypervisor/cloud-hypervisor/releases.atom
+security:
+  # Last checked 2026-12-20
+  cpe:
+    - vendor: cloudhypervisor
+      product: cloud_hypervisor

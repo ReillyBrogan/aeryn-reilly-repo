@@ -1,0 +1,8 @@
+releases:
+  id: 231508
+  rss: https://github.com/dani-garcia/vaultwarden/releases.atom
+security:
+  # Last checked 2026-12-19
+  cpe:
+    - vendor: dani-garcia
+      product: vaultwarden

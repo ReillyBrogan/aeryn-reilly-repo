@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  # No Anitya project, last checked 2026-12-20
+  id: ~
+  rss: https://forums.plex.tv/t/plex-media-server/30447.rss
+security:
+  # Last checked 2026-12-20
+  cpe:
+    - vendor: plex
+      product: media_server
