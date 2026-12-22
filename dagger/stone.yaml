@@ -4,11 +4,11 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : dagger
-version     : "0.21.12"
-release     : 10
+version     : "1.0.0"
+release     : 11
 homepage    : https://dagger.io/
 upstreams   :
-    - https://github.com/dagger/dagger/archive/refs/tags/v0.21.12.tar.gz : 4aaca8b6f4f31388b035ca9d2543a4fbc12d79fd7a8723efa3b533f1522d7530
+    - https://github.com/dagger/dagger/archive/refs/tags/v1.0.0.tar.gz : f2f8e98d026cde83928ffd872ee221ef9453043625e392c308649365912fdc8d
 summary     : A portable devkit for CI/CD pipelines
 description : |
     A portable devkit for CI/CD pipelines

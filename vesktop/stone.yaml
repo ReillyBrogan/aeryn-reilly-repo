@@ -4,14 +4,14 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : vesktop
-version     : "1.7.2"
-release     : 8
+version     : "1.7.3"
+release     : 9
 summary     : Vesktop
 license     : Distributable
 homepage    : https://vesktop.vencord.dev
 upstreams   :
-    - https://github.com/Vencord/Vesktop/releases/download/v1.7.2/vesktop-1.7.2.tar.gz:
-        hash: 488373d9593602d991226b751c70379672f4411ae0142c7e04bbad3bd9a7d50e
+    - https://github.com/Vencord/Vesktop/releases/download/v1.7.3/vesktop-1.7.3.tar.gz:
+        hash: 5b4612247da63a9cbdc69c3f8bd6fe46bb6bfe7ade61558c24e140bed959dfac
 description : |
     Vesktop
 builddeps   :
