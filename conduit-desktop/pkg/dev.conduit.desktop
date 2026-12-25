@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Conduit
+GenericName=Hermes Conduit Desktop
+Comment=Connect to Hermes Agent
+Exec=conduit-desktop %U
+Icon=dev.conduit
+Terminal=false
+Categories=Utility;
+Keywords=Hermes;Agent;AI;
+StartupNotify=true
+StartupWMClass=dev.conduit
+MimeType=x-scheme-handler/conduit;

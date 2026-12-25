@@ -1,0 +1,64 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"mixtapes": {
+			"build-depends": [
+				"binary(glib-compile-resources)",
+				"pkgconfig(glib-2.0)",
+				"pkgconfig(gstreamer-1.0)",
+				"pkgconfig(gstreamer-audio-1.0)",
+				"pkgconfig(gtk4)",
+				"pkgconfig(libadwaita-1)",
+				"pkgconfig(libssl)",
+				"pkgconfig(sqlite3)",
+				"pkgconfig(webkitgtk-6.0)"
+			],
+			"depends": [
+				"binary(ffmpeg)",
+				"binary(node)",
+				"binary(yt-dlp)",
+				"gstreamer-plugins-bad",
+				"gstreamer-plugins-base",
+				"gstreamer-plugins-good",
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(ld-linux-x86-64.so.2(x86_64))",
+				"soname(libadwaita-1.so.0(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcairo.so.2(x86_64))",
+				"soname(libcrypto.so.4(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libgdk_pixbuf-2.0.so.0(x86_64))",
+				"soname(libgio-2.0.so.0(x86_64))",
+				"soname(libglib-2.0.so.0(x86_64))",
+				"soname(libgobject-2.0.so.0(x86_64))",
+				"soname(libgraphene-1.0.so.0(x86_64))",
+				"soname(libgstaudio-1.0.so.0(x86_64))",
+				"soname(libgstreamer-1.0.so.0(x86_64))",
+				"soname(libgtk-4.so.1(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libpango-1.0.so.0(x86_64))",
+				"soname(libsoup-3.0.so.0(x86_64))",
+				"soname(libsqlite3.so.0(x86_64))",
+				"soname(libssl.so.4(x86_64))",
+				"soname(libwebkitgtk-6.0.so.4(x86_64))"
+			],
+			"files": [
+				"/usr/bin/mixtapes",
+				"/usr/bin/muse",
+				"/usr/share/applications/com.pocoguy.Muse.desktop",
+				"/usr/share/icons/hicolor/scalable/apps/com.pocoguy.Muse.svg",
+				"/usr/share/icons/hicolor/symbolic/apps/com.pocoguy.Muse-symbolic.svg",
+				"/usr/share/metainfo/com.pocoguy.Muse.metainfo.xml"
+			],
+			"name": "mixtapes",
+			"provides": [
+				"binary(mixtapes)",
+				"binary(muse)"
+			]
+		}
+	},
+	"source-name": "mixtapes",
+	"source-release": "1",
+	"source-version": "2026-12-06.0"
+}

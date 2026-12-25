@@ -4,14 +4,14 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : obsidian
-version     : "1.15.1"
-release     : 7
+version     : "1.16.2"
+release     : 8
 summary     : Note-taking app for local Markdown knowledge bases
 license     : LicenseRef-Obsidian
 homepage    : https://obsidian.md
 upstreams   :
-    - https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/obsidian-1.15.1.tar.gz:
-        hash: 09074f0635ecf366307d808d0fec06c01a87a0bcc66da6d34126ceece0eb8519
+    - https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/obsidian-1.16.2.tar.gz:
+        hash: 22c9fb2747ce7c960e030087cc3d6fc2a1e4402a09fdb82ec131485a348527bd
 description : |
     Knowledge base and note-taking application that works on local Markdown files
 builddeps   :

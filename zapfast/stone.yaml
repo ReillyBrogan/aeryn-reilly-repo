@@ -4,11 +4,11 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : zapfast
-version     : "0.22.1"
-release     : 4
+version     : "0.22.2"
+release     : 5
 homepage    : https://zapfast.rocks
 upstreams   :
-    - https://github.com/crmne/zapfast/archive/refs/tags/v0.22.1.tar.gz : d10257cf130d963c86095383bb97ead30290a4ca0df59b15e38e93d9d2dd75e9
+    - https://github.com/crmne/zapfast/archive/refs/tags/v0.22.2.tar.gz : c6e7ca03e11dcb79d15cf0be9067b46ca83bd3406527d4f97b51954139dc99e7
 summary     : Fast native WhatsApp client
 description : |
     ZapFast is a native WhatsApp client for the desktop, written in Rust with egui. It has no browser engine, links to your phone as a companion device, and keeps your chats in an encrypted local archive.

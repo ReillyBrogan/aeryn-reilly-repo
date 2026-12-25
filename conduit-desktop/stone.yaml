@@ -1,0 +1,65 @@
+#
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+#
+name        : conduit-desktop
+version     : "1.2.5"
+release     : 1
+summary     : Desktop client for Hermes Agent
+license     : MIT
+homepage    : https://hermesconduit.app/desktop/
+upstreams   :
+    - https://github.com/kaishi00/hermes-conduit-desktop/archive/refs/tags/v1.2.5.tar.gz : eab86e5da7d67bf2df54b43dea40b8280845dbb7a574260397027d5114034ce1
+description : |
+    Conduit for desktop is a client for Hermes Agent. It connects to your
+    Hermes dashboard and provides chats, bots, group chats, approvals,
+    notifications, a shared browser and Conduit Studio for directing video
+    projects with agents.
+networking  : true
+builddeps   :
+    - binary(magick)
+    - binary(node)
+    - binary(npm)
+# Optional runtime dependency: binary(ffmpeg) for Conduit Studio video renders
+environment : |
+    # pnpm is pinned by package.json; install it into the build tree
+    export PATH="%(workdir)/.tools/node_modules/.bin:${PATH}"
+    # Plugin version shipped with the release, used for the Stable plugin channel
+    export CONDUIT_PLUGIN_VERSION=0.343.14
+setup       : |
+    pnpm_version=$(node -p "require('./package.json').packageManager.replace('pnpm@', '')")
+    npm install --prefix %(workdir)/.tools "pnpm@${pnpm_version}"
+
+    pnpm install --frozen-lockfile
+build       : |
+    pnpm build
+
+    # Unpacked tree; no need to build an AppImage or deb just to repackage it
+    pnpm exec electron-builder --linux --x64 --dir --publish never
+install     : |
+    conduitdir=%(libdir)/%(name)
+
+    %install_dir %(installroot)$conduitdir
+    cp -a release/linux-unpacked/. %(installroot)$conduitdir/
+
+    %install_dir %(installroot)%(bindir)
+    ln -srv %(installroot)$conduitdir/conduit-desktop %(installroot)%(bindir)/conduit-desktop
+
+    for size in 16 24 32 48 64 128 256 512; do
+        %install_dir %(installroot)%(datadir)/icons/hicolor/${size}x${size}/apps
+        magick build/icon.png -resize ${size}x${size} \
+            %(installroot)%(datadir)/icons/hicolor/${size}x${size}/apps/dev.conduit.png
+    done
+
+    %install_file %(pkgdir)/dev.conduit.desktop -t %(installroot)%(datadir)/applications
+
+    find %(installroot) -type d -exec chmod 755 {} +
+    find %(installroot) -type f -exec chmod 644 {} +
+    chmod 755 %(installroot)$conduitdir/AppRun \
+        %(installroot)$conduitdir/chrome-sandbox \
+        %(installroot)$conduitdir/chrome_crashpad_handler \
+        %(installroot)$conduitdir/conduit-desktop \
+        %(installroot)$conduitdir/libffmpeg.so \
+        %(installroot)$conduitdir/libvk_swiftshader.so \
+        %(installroot)$conduitdir/libvulkan.so.1

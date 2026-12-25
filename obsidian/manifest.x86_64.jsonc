@@ -54,8 +54,6 @@
 				"/usr/lib/obsidian/chrome_200_percent.pak",
 				"/usr/lib/obsidian/chrome_crashpad_handler",
 				"/usr/lib/obsidian/icudtl.dat",
-				"/usr/lib/obsidian/libEGL.so",
-				"/usr/lib/obsidian/libGLESv2.so",
 				"/usr/lib/obsidian/libffmpeg.so",
 				"/usr/lib/obsidian/libvk_swiftshader.so",
 				"/usr/lib/obsidian/libvulkan.so.1",
@@ -135,8 +133,6 @@
 			"name": "obsidian",
 			"provides": [
 				"binary(obsidian)",
-				"soname(obsidian/libEGL.so(x86_64))",
-				"soname(obsidian/libGLESv2.so(x86_64))",
 				"soname(obsidian/libffmpeg.so(x86_64))",
 				"soname(obsidian/libvk_swiftshader.so(x86_64))",
 				"soname(obsidian/libvulkan.so.1(x86_64))"
@@ -144,6 +140,6 @@
 		}
 	},
 	"source-name": "obsidian",
-	"source-release": "7",
-	"source-version": "1.15.1"
+	"source-release": "8",
+	"source-version": "1.16.2"
 }

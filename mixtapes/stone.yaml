@@ -1,0 +1,48 @@
+#
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+#
+name        : mixtapes
+version     : "2026-12-06.0"
+release     : 1
+summary     : Modern, Linux-first YouTube Music player
+license     : GPL-3.0-or-later
+homepage    : https://github.com/m-obeid/Mixtapes
+upstreams   :
+    - https://github.com/m-obeid/Mixtapes/archive/refs/tags/2026-12-06.0.tar.gz : ef899d906cefe66dc429c70e926f11572adad82cdd6de54dd2f860e94aaa66f5
+description : |
+    A modern, Linux-first YouTube Music player built with GTK4 and Libadwaita.
+    It supports browsing and streaming your YouTube Music library, downloads
+    for offline playback, scrobbling, lyrics and MPRIS media controls.
+networking  : true
+builddeps   :
+    - binary(glib-compile-resources)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(gstreamer-1.0)
+    - pkgconfig(gstreamer-audio-1.0)
+    - pkgconfig(gtk4)
+    - pkgconfig(libadwaita-1)
+    - pkgconfig(libssl)
+    - pkgconfig(sqlite3)
+    - pkgconfig(webkitgtk-6.0)
+rundeps     :
+    - binary(ffmpeg)
+    - binary(node)
+    - binary(yt-dlp)
+    - gstreamer-plugins-bad
+    - gstreamer-plugins-base
+    - gstreamer-plugins-good
+setup       : |
+    %cargo_fetch
+build       : |
+    %cargo_build
+install     : |
+    %cargo_install
+
+    ln -srv %(installroot)%(bindir)/mixtapes %(installroot)%(bindir)/muse
+
+    %install_file com.pocoguy.Muse.desktop -t %(installroot)%(datadir)/applications
+    %install_file com.pocoguy.Muse.metainfo.xml -t %(installroot)%(datadir)/metainfo
+    %install_file assets/icons/hicolor/scalable/apps/com.pocoguy.Muse.svg -t %(installroot)%(datadir)/icons/hicolor/scalable/apps
+    %install_file assets/icons/hicolor/symbolic/apps/com.pocoguy.Muse-symbolic.svg -t %(installroot)%(datadir)/icons/hicolor/symbolic/apps

@@ -1,10 +1,11 @@
+#
 # SPDX-FileCopyrightText: 2026 aerynOS Developers
 #
 # SPDX-License-Identifier: MPL-2.0
-
+#
 releases:
-  id: 141675
-  rss: ~
+  id: ~
+  rss: https://github.com/m-obeid/Mixtapes/releases.atom
 security:
-  # No CPE found, last checked 2026-11-20
+  # No CPE found, last checked 2026-12-25
   cpe: ~
