@@ -1,8 +1,0 @@
-releases:
-  id: 15601
-  rss: https://github.com/caddyserver/caddy/releases.atom
-security:
-  # Last checked 2026-12-19
-  cpe:
-    - vendor: caddyserver
-      product: caddy

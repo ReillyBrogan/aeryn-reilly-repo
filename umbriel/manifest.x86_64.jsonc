@@ -52,6 +52,7 @@
 				"soname(libpango-1.0.so.0(x86_64))",
 				"soname(libpangocairo-1.0.so.0(x86_64))",
 				"soname(libpixman-1.so.0(x86_64))",
+				"soname(libpng16.so.16(x86_64))",
 				"soname(libstdc++.so.6(x86_64))",
 				"soname(libtomlplusplus.so.3(x86_64))",
 				"soname(libudev.so.1(x86_64))",
@@ -66,6 +67,7 @@
 			],
 			"files": [
 				"/usr/bin/start-umbriel",
+				"/usr/bin/start-umbriel-desktop",
 				"/usr/bin/umbriel",
 				"/usr/lib/systemd/user/umbriel-session.target",
 				"/usr/lib/systemd/user/umbriel-shutdown.target",
@@ -77,6 +79,10 @@
 				"/usr/share/umbriel/effects/animation/squash/shader.glsl",
 				"/usr/share/umbriel/effects/animation/workspace_wipe/effect.toml",
 				"/usr/share/umbriel/effects/animation/workspace_wipe/shader.glsl",
+				"/usr/share/umbriel/effects/backdrop/glass/effect.toml",
+				"/usr/share/umbriel/effects/backdrop/glass/shader.glsl",
+				"/usr/share/umbriel/effects/backdrop/liquid-glass/effect.toml",
+				"/usr/share/umbriel/effects/backdrop/liquid-glass/shader.glsl",
 				"/usr/share/umbriel/effects/border/audio/effect.toml",
 				"/usr/share/umbriel/effects/border/audio/shader.glsl",
 				"/usr/share/umbriel/effects/border/pulse/effect.toml",
@@ -96,6 +102,7 @@
 			"name": "umbriel",
 			"provides": [
 				"binary(start-umbriel)",
+				"binary(start-umbriel-desktop)",
 				"binary(umbriel)"
 			]
 		}

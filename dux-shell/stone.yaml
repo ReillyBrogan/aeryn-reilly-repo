@@ -7,7 +7,7 @@ release     : 5
 homepage    : https://duxlabs.dev/
 upstreams   :
     # - https://github.com/ReillyBrogan/dux-shell/archive/f1f18ad7f17f64ca74585eae617c426ab24b186b.tar.gz : d46501f5c474dfc70174a1becbfe8621ae54534ee32cdd9a14a2c57750707626
-    - git|https://github.com/ReillyBrogan/dux-shell.git : 152aa83a0b0d9b3fc6f1fd5cd1ff4b0b57711379
+    - git|https://github.com/ReillyBrogan/dux-shell.git : 489fa672b7d4c34219695c240950820fe1d9c494
 summary     : Desktop shell for wayland compositor
 description : |
     Dux Shell (dms) is a Wayland desktop shell built with Quickshell and Go. It serves a purpose similar to GNOME Shell or KDE Plasma, providing a unified interface for launching applications, managing windows, managing hardware interfaces, notifications, and much more.

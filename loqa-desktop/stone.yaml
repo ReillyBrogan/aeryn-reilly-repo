@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : loqa-desktop
+version     : "0.2.0"
+release     : 2
+summary     : Native desktop client for Loqa
+license     : AGPL-3.0-or-later
+homepage    : https://loqa.chat
+upstreams   :
+    - https://github.com/LoqaInc/loqa-apps/archive/refs/tags/v0.2.0.tar.gz : 97bc519630c45e9a7c32f9ebba7ca13cc1e3f340507653d79dd3beea59879d60
+description : |
+    Native desktop shell for Loqa, a federated, end-to-end encrypted chat
+    platform with text channels, voice, video, and screen sharing. The
+    Tauri app loads the Loqa web client and adds system tray, native
+    notifications, deep links, global push-to-talk, and window state.
+networking  : true
+builddeps   :
+    - binary(cargo)
+    - pkgconfig(ayatana-appindicator3-0.1)
+    - pkgconfig(cairo)
+    - pkgconfig(gdk-3.0)
+    - pkgconfig(gio-2.0)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(gobject-2.0)
+    - pkgconfig(gtk+-3.0)
+    - pkgconfig(librsvg-2.0)
+    - pkgconfig(libsoup-3.0)
+    - pkgconfig(pango)
+    - pkgconfig(webkit2gtk-4.1)
+rundeps     :
+    # WebKitGTK media stack for voice, video, and screen sharing
+    - gstreamer-plugins-bad
+    - gstreamer-plugins-good
+    # Loaded at runtime for the system tray icon
+    - libayatana-appindicator
+setup       : |
+    %patch %(pkgdir)/0001-Disable-update-checks.patch
+    %patch %(pkgdir)/0002-Update-stale-Cargo.lock-for-v0.2.0.patch
+
+    cd src-tauri
+    %cargo_fetch
+build       : |
+    cd src-tauri
+    %cargo_build
+install     : |
+    %install_bin src-tauri/%(cargo_target_dir)/loqa-desktop
+
+    %install_file src-tauri/icons/32x32.png %(installroot)%(datadir)/icons/hicolor/32x32/apps/loqa-desktop.png
+    %install_file src-tauri/icons/64x64.png %(installroot)%(datadir)/icons/hicolor/64x64/apps/loqa-desktop.png
+    %install_file src-tauri/icons/128x128.png %(installroot)%(datadir)/icons/hicolor/128x128/apps/loqa-desktop.png
+    %install_file src-tauri/icons/128x128@2x.png %(installroot)%(datadir)/icons/hicolor/256x256/apps/loqa-desktop.png
+    %install_file src-tauri/icons/icon.png %(installroot)%(datadir)/icons/hicolor/512x512/apps/loqa-desktop.png
+    %install_file %(pkgdir)/chat.loqa.tauri.desktop -t %(installroot)%(datadir)/applications
+
+    %install_file LICENSE %(installroot)%(datadir)/licenses/%(name)/LICENSE

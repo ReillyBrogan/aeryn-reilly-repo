@@ -33,7 +33,6 @@ NoNewPrivileges=true
 ReadWritePaths=/var/lib/vaultwarden
 
 LimitNOFILE=1048576
-LimitNPROC=64
 
 [Install]
 WantedBy=multi-user.target

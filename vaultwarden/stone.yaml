@@ -3,7 +3,7 @@
 
 name        : vaultwarden
 version     : "1.38.0"
-release     : 2
+release     : 3
 homepage    : https://github.com/dani-garcia/vaultwarden
 upstreams   :
     - https://github.com/dani-garcia/vaultwarden/archive/refs/tags/1.38.0.tar.gz : 0a619473e7b66bad9e8c6005a55591a2cd99de21b88fe586b60dd473e46b8c92

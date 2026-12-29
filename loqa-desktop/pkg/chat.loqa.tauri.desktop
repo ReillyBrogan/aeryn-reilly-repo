@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Loqa
+Comment=Federated chat with voice, video, and screen sharing
+Exec=loqa-desktop %U
+Terminal=false
+Type=Application
+Icon=loqa-desktop
+StartupWMClass=loqa-desktop
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/loqa;

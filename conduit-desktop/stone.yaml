@@ -4,13 +4,13 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 name        : conduit-desktop
-version     : "1.2.5"
-release     : 1
+version     : "1.2.6"
+release     : 2
 summary     : Desktop client for Hermes Agent
 license     : MIT
 homepage    : https://hermesconduit.app/desktop/
 upstreams   :
-    - https://github.com/kaishi00/hermes-conduit-desktop/archive/refs/tags/v1.2.5.tar.gz : eab86e5da7d67bf2df54b43dea40b8280845dbb7a574260397027d5114034ce1
+    - https://github.com/kaishi00/hermes-conduit-desktop/archive/refs/tags/v1.2.6.tar.gz : d5fd89d432c4b04a464da086af5dafb869e161bf83090d60c36f6d1950359d2f
 description : |
     Conduit for desktop is a client for Hermes Agent. It connects to your
     Hermes dashboard and provides chats, bots, group chats, approvals,
@@ -26,7 +26,7 @@ environment : |
     # pnpm is pinned by package.json; install it into the build tree
     export PATH="%(workdir)/.tools/node_modules/.bin:${PATH}"
     # Plugin version shipped with the release, used for the Stable plugin channel
-    export CONDUIT_PLUGIN_VERSION=0.343.14
+    export CONDUIT_PLUGIN_VERSION=0.350.14
 setup       : |
     pnpm_version=$(node -p "require('./package.json').packageManager.replace('pnpm@', '')")
     npm install --prefix %(workdir)/.tools "pnpm@${pnpm_version}"

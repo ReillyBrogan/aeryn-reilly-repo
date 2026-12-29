@@ -67,6 +67,11 @@
 				"/usr/bin/nx2_switches.txt",
 				"/usr/share/applications/io.github.zortos293.lichii.desktop",
 				"/usr/share/icons/hicolor/256x256/apps/io.github.zortos293.lichii.png",
+				"/usr/share/lichii/fonts/OFL.txt",
+				"/usr/share/lichii/fonts/noto_sans_jp.ttf",
+				"/usr/share/lichii/fonts/noto_sans_kr.ttf",
+				"/usr/share/lichii/fonts/noto_sans_sc.ttf",
+				"/usr/share/lichii/fonts/noto_sans_tc.ttf",
 				"/usr/share/metainfo/io.github.zortos293.lichii.metainfo.xml",
 				"/usr/share/mime/packages/io.github.zortos293.lichii.xml"
 			],
@@ -77,6 +82,6 @@
 		}
 	},
 	"source-name": "lichii",
-	"source-release": "10",
-	"source-version": "2026.12.1"
+	"source-release": "11",
+	"source-version": "2026.12.5"
 }

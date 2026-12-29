@@ -1,0 +1,59 @@
+From e7044f1f5dd1903c95de668a2a207fd324e16589 Mon Sep 17 00:00:00 2001
+From: Reilly Brogan <reilly@reillybrogan.com>
+Date: Tue, 29 Dec 2026 14:31:53 -0600
+Subject: [PATCH] Update stale Cargo.lock for v0.2.0
+
+v0.2.0 bumped Cargo.toml but left the lockfile at 0.1.1 and without
+tokio-macros, so cargo --locked refuses to build. Update the package
+entry so the build stays pinned.
+
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-29
+---
+ src-tauri/Cargo.lock | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/src-tauri/Cargo.lock b/src-tauri/Cargo.lock
+index c7fb113..b8241ae 100644
+--- a/src-tauri/Cargo.lock
++++ b/src-tauri/Cargo.lock
+@@ -2143,7 +2143,7 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+ 
+ [[package]]
+ name = "loqa-desktop"
+-version = "0.1.1"
++version = "0.2.0"
+ dependencies = [
+  "chrono",
+  "dirs",
+@@ -2163,6 +2163,7 @@ dependencies = [
+  "tauri-plugin-shell",
+  "tauri-plugin-single-instance",
+  "tauri-plugin-updater",
++ "tokio",
+  "windows-sys 0.59.0",
+ ]
+ 
+@@ -4739,9 +4740,21 @@ dependencies = [
+  "mio",
+  "pin-project-lite",
+  "socket2",
++ "tokio-macros",
+  "windows-sys 0.61.2",
+ ]
+ 
++[[package]]
++name = "tokio-macros"
++version = "2.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5c55a2eff8b69ce66c84f85e1da1c233edc36ceb85a2058d11b0d6a3c7e7569c"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
+ [[package]]
+ name = "tokio-rustls"
+ version = "0.26.4"
